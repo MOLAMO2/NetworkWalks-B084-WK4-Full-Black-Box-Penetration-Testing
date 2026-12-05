@@ -122,7 +122,7 @@ The evidence images intentionally conceal extracted hashes, recovered password v
 
 ## 🗄️ M3 — Database Review
 
-The supplied `the supplied SQL backup` backup contains:
+During the security assessment, I successfully retrieved a database backup named mediroza_db_backup_2019.sql. Reviewing the SQL backup exposed the database structure and sensitive organizational information
 
 - **30 staff records**, including role, department, contact fields, national identifier, date joined and monthly salary.
 - **10 shareholder records**, including share percentage, shares held and share class.
