@@ -1,6 +1,6 @@
  <div align="center">
 
-<img src="assets/banner.png" alt="NetworkWalks — Week 4 Mediroza Security Assessment" width="100%"/>
+<img src="Assets/banner.png" alt="NetworkWalks — Week 4 Mediroza Security Assessment" width="100%"/>
 
 **📅 Week 4** • **🛡️ Web Application Security Assessment** • **📁 Milestones 1–4** • **🏷️ Batch B084** • **🎓 NetworkWalks**
 
