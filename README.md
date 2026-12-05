@@ -87,7 +87,7 @@ Milestone 1 focused on understanding the target's exposed web technologies and e
 
 ## 🔐 M2 — PDF Document Security
 
-Milestone 2 assessed the password protection on **three supplied patient-report PDF files** in the authorised training environment. Each document was processed separately so its password strength could be assessed.
+Milestone 2, Following the successful authentication bypass during M1, I identified and retrieved three password-protected patient-report PDF documents from the authorized training portal.
 
 **Testing process**
 
@@ -181,16 +181,17 @@ It includes the executive summary, scope and methodology, findings and impact, r
 
 ## 🛠️ Recommended Remediation
 
-1. Use parameterised queries or prepared statements for all database operations.
-2. Return consistent authentication error messages and implement rate limiting.
-3. Enforce server-side authorisation for every patient-document request.
-4. Remove backup files from public web directories and disable directory listing.
-5. Protect backups with encryption, strict access controls and retention policies.
-6. Use strong, unique document passwords where PDF encryption is required; do not treat PDF passwords as the only access control.
-7. Remove unnecessary metadata from documents before distribution.
-8. Review logs and conduct a retest after remediation.
+1. **SQL Injection:** Implement parameterised queries and prepared statements to prevent malicious input from manipulating database queries.
+2. **Authentication Bypass:** Strengthen server-side login validation and ensure authentication cannot be circumvented through manipulated requests.
+3. **Access Control:** Enforce role-based access control (RBAC) and verify user permissions on every request to protect patient records.
+4. **Session Security:** Implement secure session handling, token regeneration, session expiration and logout invalidation.
+5. **Information Disclosure:** Use consistent login error messages and rate limiting to prevent username enumeration and reduce automated attacks.
+6. **Exposed Backups:** Remove database backups from public directories, disable directory listing and restrict access to sensitive files.
+7. **PDF Document Security:** Enforce strong, unique passwords and encryption for sensitive documents, with access controls applied at application level.
+8. **Database Security:** Apply least-privilege permissions and restrict access to confidential database tables and records.
+9. **Security Monitoring:** Maintain audit logs, monitor suspicious activity and conduct a security retest to verify that all identified vulnerabilities have been resolved.
 
-9. ## Reference 
+## Reference 
 
 - [ ] Sponsored by: NetworkWalks Academy
 - [ ] Mentor and Instructor: Waqas Karim (CCIE)
