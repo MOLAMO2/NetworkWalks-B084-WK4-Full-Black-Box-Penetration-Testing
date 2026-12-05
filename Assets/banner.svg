@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="420" viewBox="0 0 1600 420" role="img" aria-labelledby="title desc">
+  <title id="title">NetworkWalks — Week 4 Mediroza Web Application Security Assessment</title>
+  <desc id="desc">Cybersecurity-themed banner with a shield, connected network nodes, terminal motifs and the Mediroza project title.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071426"/>
+      <stop offset="0.55" stop-color="#102d4a"/>
+      <stop offset="1" stop-color="#06101e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#20d6c7"/>
+      <stop offset="1" stop-color="#4b9cff"/>
+    </linearGradient>
+    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
+      <path d="M42 0H0V42" fill="none" stroke="#75b9e8" stroke-opacity=".10" stroke-width="1"/>
+    </pattern>
+    <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1600" height="420" rx="24" fill="url(#bg)"/>
+  <rect width="1600" height="420" rx="24" fill="url(#grid)"/>
+  <g fill="none" stroke="#36c9d8" stroke-opacity=".45" stroke-width="2">
+    <path d="M980 70L1120 130L1260 72L1405 150L1515 85M1020 270L1150 210L1300 290L1440 230L1550 300"/>
+    <path d="M1120 130L1150 210M1260 72L1300 290M1405 150L1440 230"/>
+  </g>
+  <g fill="#45d5dc" filter="url(#glow)">
+    <circle cx="980" cy="70" r="5"/><circle cx="1120" cy="130" r="6"/><circle cx="1260" cy="72" r="5"/>
+    <circle cx="1405" cy="150" r="6"/><circle cx="1515" cy="85" r="5"/><circle cx="1020" cy="270" r="5"/>
+    <circle cx="1150" cy="210" r="6"/><circle cx="1300" cy="290" r="5"/><circle cx="1440" cy="230" r="6"/><circle cx="1550" cy="300" r="5"/>
+  </g>
+  <g transform="translate(1110 92)">
+    <path d="M120 0L220 36V112C220 181 174 231 120 258C66 231 20 181 20 112V36Z" fill="#0a2035" stroke="url(#accent)" stroke-width="5"/>
+    <path d="M120 45L178 66V111C178 153 153 184 120 205C87 184 62 153 62 111V66Z" fill="none" stroke="#66e7e2" stroke-width="3" opacity=".85"/>
+    <path d="M88 123L110 145L154 96" fill="none" stroke="#6fffe9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="82" y="86" fill="#7de8e3" font-size="22" font-weight="700" letter-spacing="5">NETWORKWALKS ACADEMY</text>
+    <text x="78" y="172" fill="#ffffff" font-size="56" font-weight="800">MEDIROZA</text>
+    <text x="80" y="226" fill="#ffffff" font-size="35" font-weight="700">WEB APPLICATION SECURITY ASSESSMENT</text>
+    <rect x="82" y="257" width="610" height="4" rx="2" fill="url(#accent)"/>
+    <text x="82" y="310" fill="#b9d7ed" font-size="23">WEEK 4  •  MILESTONES 1–4  •  AUTHORISED TRAINING LAB</text>
+    <text x="82" y="355" fill="#74cbd6" font-size="18" letter-spacing="2">RECONNAISSANCE  /  ACCESS TESTING  /  DATA EXPOSURE  /  REPORTING</text>
+  </g>
+  <g opacity=".22" stroke="#8bd9f1" fill="none">
+    <path d="M40 390H1560" stroke-width="2"/>
+    <path d="M40 30H700" stroke-width="1"/>
+  </g>
+</svg>
