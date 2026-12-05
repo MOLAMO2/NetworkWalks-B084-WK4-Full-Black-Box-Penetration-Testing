@@ -72,7 +72,7 @@ Milestone 1 focused on understanding the target's exposed web technologies and e
 - **Technology fingerprinting:** WhatWeb and HTTP response review were used to identify the web server stack and exposed response-header information.
 - **Authentication analysis:** Login responses were compared. Different responses indicated that account-existence information could be disclosed through username enumeration.
 - **Input-handling assessment:** The supplied test evidence showed that crafted input triggered a database syntax error, indicating an SQL injection weakness in the login workflow.
-- **Access-control impact:** The lab evidence demonstrated an authentication-bypass condition and access to the patient portal. This was documented as an access-control failure, not as permission to access real patient records.
+- **Access-control impact:**  I successfully bypassed the application's login authentication during the authorised training exercise and gained access to the patient portal without completing the normal login process. This demonstrated an authentication-bypass vulnerability and a failure in access-control enforcement, exposing the potential risk of unauthorised access to restricted portal functionality and sensitive patient information.
 - **Risk:** Authentication weaknesses can expose protected portal functions and confidential information. Any production impact must be confirmed by the system owner in a controlled retest.
 
 **M1 evidence**
