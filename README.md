@@ -31,8 +31,8 @@ The project demonstrates a structured approach to identifying and explaining sec
 
 | Milestone | Assessment area | Summary |
 |---|---|---|
-| **M1** | Initial access and web assessment | Reconnaissance, login behaviour, input handling and portal access were examined using the supplied lab evidence. |
-| **M2** | PDF document security | Three protected PDF reports were reviewed for password strength and document handling weaknesses. |
+| **M1** | Reconnaissance and web application security | Technology fingerprinting, authentication behaviour, input handling and access-control weaknesses were assessed using the authorised lab evidence. |
+| **M2** | PDF document security | Protected PDF handling and password strength were assessed, including offline password-recovery testing against the supplied training files. |
 | **M3** | Deep reconnaissance and database review | PDF metadata and an exposed legacy SQL backup were examined. The database contained staff and shareholder information. |
 | **M4** | Penetration testing report | Findings were consolidated into a structured report with risk ratings, impact and remediation recommendations. |
 
@@ -62,6 +62,63 @@ Tool references describe the supplied lab evidence. Use security tools only with
 | Medium | PDF metadata exposed internal operational information. |
 
 Severity ratings reflect the impact demonstrated in the supplied training evidence and should be validated before being applied to a production environment.
+
+## 🔍 M1 — Reconnaissance and Web Application Assessment
+
+Milestone 1 focused on understanding the target's exposed web technologies and evaluating the security of its authentication workflow in the authorised training environment.
+
+**Activities and observations**
+
+- **Technology fingerprinting:** WhatWeb and HTTP response review were used to identify the web server stack and exposed response-header information.
+- **Authentication analysis:** Login responses were compared. Different responses indicated that account-existence information could be disclosed through username enumeration.
+- **Input-handling assessment:** The supplied test evidence showed that crafted input triggered a database syntax error, indicating an SQL injection weakness in the login workflow.
+- **Access-control impact:** The lab evidence demonstrated an authentication-bypass condition and access to the patient portal. This was documented as an access-control failure, not as permission to access real patient records.
+- **Risk:** Authentication weaknesses can expose protected portal functions and confidential information. Any production impact must be confirmed by the system owner in a controlled retest.
+
+**M1 evidence**
+
+| Evidence | Description |
+|---|---|
+| `01-recon-fingerprinting.png` | Web technology fingerprinting and HTTP response review |
+| `02-username-enumeration.png` | Different login responses; sensitive request details redacted |
+| `03-sql-injection.png` | Database error behaviour observed during input validation testing |
+| `04-auth-bypass.png` | Authentication-bypass evidence; session and portal details redacted |
+| `05-patient-portal-access.png` | Portal-access impact evidence; application contents redacted |
+
+## 🔐 M2 — PDF Document Security
+
+Milestone 2 assessed the password protection on **three supplied patient-report PDF files** in the authorised training environment. Each document was processed separately so its password strength could be assessed.
+
+**Testing process**
+
+1. Used `pdf2john` to extract a password-verification hash from each supplied PDF into a separate hash file.
+2. Used John the Ripper with the supplied `rockyou.txt` wordlist to perform an offline password-strength assessment.
+3. Checked each result with John the Ripper's `--show` option.
+4. Confirmed that each of the three tested hashes was recovered by the wordlist-based test.
+
+**Result**
+
+| Training document | Hash assessment | Outcome |
+|---|---|---|
+| Patient report 1 | 1 hash loaded | **Cracked — 1 hash recovered, 0 remaining** |
+| Patient report 2 | 1 hash loaded | **Cracked — 1 hash recovered, 0 remaining** |
+| Patient report 3 | 1 hash loaded | **Cracked — 1 hash recovered, 0 remaining** |
+
+**Overall result: 3 out of 3 PDF password hashes were recovered** using the supplied wordlist. This demonstrates that the tested PDF passwords were weak enough to be guessed offline. It does not mean every PDF password can be cracked, or that the same result would apply to other documents.
+
+**Security impact**
+
+If an attacker obtains an encrypted PDF and its password is weak or reused, an offline wordlist attack may recover the password and expose the document contents. Use strong, unique passwords and protect sensitive files through properly enforced access controls. Do not rely on PDF encryption as the only security boundary.
+
+**M2 evidence**
+
+| Evidence file | What it demonstrates |
+|---|---|
+| `09-m2-pdf-1-password-audit.png` | John the Ripper assessment of the first PDF hash; patient document and password/hash values redacted |
+| `10-m2-pdf-2-password-audit.png` | John the Ripper assessment of the second PDF hash; patient document and password/hash values redacted |
+| `11-m2-pdf-3-password-audit.png` | John the Ripper assessment of the third PDF hash; patient document and password/hash values redacted |
+
+The evidence images intentionally conceal extracted hashes, recovered password values, patient names, identifiers and clinical report contents.
 
 ## 🗄️ M3 — Database Review
 
